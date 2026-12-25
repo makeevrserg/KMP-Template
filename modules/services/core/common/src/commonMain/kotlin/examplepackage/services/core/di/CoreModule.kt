@@ -31,14 +31,10 @@ interface CoreModule {
             ignoreUnknownKeys = true
         }
 
-        override val httpClient = HttpClient {
-            install(ContentNegotiation) {
-                json(jsonConfiguration)
-            }
-        }
+        override val httpClient = HttpClient { install(ContentNegotiation) { json(jsonConfiguration) } }
 
         override val settings by lazy {
-            createSettings(platformConfiguration)
+            buildSettings(platformConfiguration)
         }
 
         override val dispatchers = DefaultKotlinDispatchers

@@ -19,7 +19,7 @@ plugins {
     id("ru.astrainteractive.gradleplugin.android.apk.name")
     id("ru.astrainteractive.gradleplugin.android.apk.sign")
     id("ru.astrainteractive.gradleplugin.android.compose")
-    alias(libs.plugins.kotlin.compose.gradle)
+    alias(libs.plugins.kotlin.gradle.compose)
     alias(libs.plugins.klibs.rules)
 }
 
@@ -77,10 +77,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug { isDebuggable = true }
     }

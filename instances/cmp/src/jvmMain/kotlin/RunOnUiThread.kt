@@ -10,12 +10,12 @@ internal fun <T> runOnUiThread(block: () -> T): T {
     SwingUtilities.invokeAndWait {
         try {
             result = block.invoke()
-        } catch (e: Throwable) {
-            error = e
+        } catch (t: Throwable) {
+            error = t
         }
     }
 
-    error?.also { throwable -> throw throwable }
+    error?.also { t -> throw t }
 
     @Suppress("UNCHECKED_CAST")
     return result as T

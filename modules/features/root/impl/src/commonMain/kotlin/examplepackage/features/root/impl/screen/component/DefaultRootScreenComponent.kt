@@ -12,7 +12,7 @@ import com.arkivanov.decompose.router.stack.childStack as createChildStack
 
 internal class DefaultRootScreenComponent(
     componentContext: ComponentContext,
-    childFactory: (RootScreenComponent.Configuration, ComponentContext) -> RootScreenComponent.Child,
+    childFactory: RootScreenComponent.Child.Factory,
 ) : RootScreenComponent, ComponentContext by componentContext {
 
     private val navigation = StackNavigation<RootScreenComponent.Configuration>()
@@ -22,7 +22,7 @@ internal class DefaultRootScreenComponent(
         initialConfiguration = RootScreenComponent.Configuration.Splash,
         handleBackButton = true,
         serializer = RootScreenComponent.Configuration.serializer(),
-        childFactory = childFactory
+        childFactory = childFactory::invoke
     )
 
     override fun push(configuration: RootScreenComponent.Configuration) {

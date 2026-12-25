@@ -47,10 +47,7 @@ fun SplashScreenComposable(
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
             repeatMode = RepeatMode.Reverse,
-            animation = tween(
-                durationMillis = 1000,
-                easing = EaseInBounce
-            )
+            animation = tween(durationMillis = 1000, easing = EaseInBounce)
         ),
     )
     LaunchedEffect(key1 = Unit) {
