@@ -23,15 +23,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val componentContext = defaultComponentContext()
-        val rootComponent = rootModule.createRootComponent(componentContext)
+        val rootComponent = rootModule.buildRootComponent(componentContext)
         val rootBottomSheetComponent = rootComponent.rootBottomSheetComponent
         setContent {
             ApplicationTheme(rootModule.themeSwitcherModule.themeSwitcherComponent) {
                 RootDialogContentComposable(rootBottomSheetComponent)
-                RootScreenComposable(
-                    rootComponent = rootComponent,
-                    modifier = Modifier
-                )
+                RootScreenComposable(rootComponent = rootComponent, modifier = Modifier)
             }
         }
         splashScreen.setKeepOnScreenCondition { false }

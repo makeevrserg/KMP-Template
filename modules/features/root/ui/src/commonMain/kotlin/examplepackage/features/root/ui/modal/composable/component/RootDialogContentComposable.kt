@@ -44,9 +44,7 @@ fun RootDialogContentComposable(
     SlotModalDialogComposable(
         childSlot = slot,
         onDismiss = rootBottomSheetComponent::dismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = true
-        ),
+        properties = DialogProperties(usePlatformDefaultWidth = true),
         content = { child ->
             when (child) {
                 is RootBottomSheetComponent.BottomSheetChild.Info -> DialogBoxComposable { InfoScreenComposable() }

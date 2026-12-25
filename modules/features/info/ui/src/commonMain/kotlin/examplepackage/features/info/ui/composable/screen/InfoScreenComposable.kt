@@ -27,9 +27,7 @@ import examplepackage.features.info.ui.util.buildInfoScreenLinks
 fun InfoScreenComposable(modifier: Modifier = Modifier) {
     val linkBrowser: LinkBrowser = rememberLinkBrowser()
     val models = remember { buildInfoScreenLinks() }
-    LazyColumn(
-        modifier = modifier.padding(horizontal = LocalAppTheme.current.dimens.S)
-    ) {
+    LazyColumn(modifier = modifier.padding(horizontal = LocalAppTheme.current.dimens.S)) {
         item {
             Text(
                 text = CoreR.strings.info_more_links.asComposableString(),
@@ -38,10 +36,7 @@ fun InfoScreenComposable(modifier: Modifier = Modifier) {
             )
         }
         items(models) { linkModel ->
-            LinkWidgetComposable(
-                linkBrowser = linkBrowser,
-                linkModel = linkModel
-            )
+            LinkWidgetComposable(linkBrowser = linkBrowser, linkModel = linkModel)
         }
         item {
             RowSettingTextInfoComposable(

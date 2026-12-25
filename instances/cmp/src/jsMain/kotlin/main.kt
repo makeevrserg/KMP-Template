@@ -18,17 +18,14 @@ fun main() {
     rootModule.coreModule.platformConfigurationInternal = DefaultJSPlatformConfiguration()
     val lifecycle = LifecycleRegistry()
     val componentContext = DefaultComponentContext(lifecycle)
-    val rootComponent = rootModule.createRootComponent(componentContext)
+    val rootComponent = rootModule.buildRootComponent(componentContext)
     val rootBottomSheetComponent = rootComponent.rootBottomSheetComponent
 
     onWasmReady {
         ComposeViewport("root") {
             ApplicationTheme(rootModule.themeSwitcherModule.themeSwitcherComponent) {
                 RootDialogContentComposable(rootBottomSheetComponent)
-                RootScreenComposable(
-                    rootComponent = rootComponent,
-                    modifier = Modifier
-                )
+                RootScreenComposable(rootComponent = rootComponent, modifier = Modifier)
             }
         }
     }

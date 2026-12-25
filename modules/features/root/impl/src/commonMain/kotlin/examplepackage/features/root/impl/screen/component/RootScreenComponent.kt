@@ -1,5 +1,6 @@
 package examplepackage.features.root.impl.screen.component
 
+import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.backhandler.BackHandlerOwner
@@ -16,6 +17,10 @@ interface RootScreenComponent : BackHandlerOwner {
 
     sealed interface Child {
         class Splash(val splashComponent: SplashComponent) : Child
+
+        fun interface Factory {
+            operator fun invoke(configuration: Configuration, componentContext: ComponentContext): Child
+        }
     }
 
     @Serializable

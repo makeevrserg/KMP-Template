@@ -11,14 +11,11 @@ internal class RootModule {
     val coreModule: CoreModule = CoreModule.Default()
     val themeSwitcherModule: ThemeSwitcherModule by lazy { ThemeSwitcherModule.Default(coreModule.settings) }
     val splashModule: SplashModule by lazy {
-        SplashModule.Default(
-            mainScope = coreModule.mainScope,
-            dispatchers = coreModule.dispatchers
-        )
+        SplashModule.Default(mainScope = coreModule.mainScope, dispatchers = coreModule.dispatchers)
     }
     private val rootFeatureModule by lazy { RootFeatureModule(splashModule) }
 
-    fun createRootComponent(componentContext: ComponentContext): RootComponent {
-        return rootFeatureModule.createRootComponent(componentContext)
+    fun buildRootComponent(componentContext: ComponentContext): RootComponent {
+        return rootFeatureModule.buildRootComponent(componentContext)
     }
 }

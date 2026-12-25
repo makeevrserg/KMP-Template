@@ -6,8 +6,6 @@ import examplepackage.features.theme.impl.model.Theme
 import ru.astrainteractive.klibs.kstorage.api.asStateFlowMutableKrate
 import ru.astrainteractive.klibs.kstorage.api.impl.DefaultMutableKrate
 
-private const val THEME_KEY = "THEME"
-
 internal class KrateThemeSwitcherRepository(
     settings: Settings
 ) : ThemeSwitcherRepository {
@@ -20,4 +18,8 @@ internal class KrateThemeSwitcherRepository(
         },
         saver = { value -> settings.putInt(THEME_KEY, value.ordinal) }
     ).asStateFlowMutableKrate()
+
+    companion object {
+        private const val THEME_KEY = "THEME"
+    }
 }

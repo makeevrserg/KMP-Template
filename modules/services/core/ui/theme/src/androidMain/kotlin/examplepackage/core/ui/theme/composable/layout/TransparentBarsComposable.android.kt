@@ -12,18 +12,9 @@ actual fun TransparentBarsComposable(isDarkTheme: Boolean) {
         systemUiController,
         isDarkTheme
     ) {
-        systemUiController.setSystemBarsColor(
-            color = Color.Transparent,
-            darkIcons = !isDarkTheme
-        )
-        systemUiController.setStatusBarColor(
-            color = Color.Transparent,
-            darkIcons = !isDarkTheme
-        )
-        systemUiController.setNavigationBarColor(
-            color = Color.Transparent,
-            darkIcons = !isDarkTheme
-        )
+        systemUiController.setSystemBarsColor(color = Color.Transparent, darkIcons = !isDarkTheme)
+        systemUiController.setStatusBarColor(color = Color.Transparent, darkIcons = !isDarkTheme)
+        systemUiController.setNavigationBarColor(color = Color.Transparent, darkIcons = !isDarkTheme)
         onDispose {}
     }
 }

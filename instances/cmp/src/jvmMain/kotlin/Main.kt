@@ -23,31 +23,20 @@ fun main() {
     rootModule.coreModule.platformConfigurationInternal = DefaultJVMPlatformConfiguration()
     val lifecycle = LifecycleRegistry()
     val componentContext = DefaultComponentContext(lifecycle)
-    val rootComponent = runOnUiThread { rootModule.createRootComponent(componentContext) }
+    val rootComponent = runOnUiThread { rootModule.buildRootComponent(componentContext) }
     val rootBottomSheetComponent = rootComponent.rootBottomSheetComponent
 
-    val windowState = WindowState(
-        placement = WindowPlacement.Floating,
-        size = DpSize(600.dp, 800.dp)
-    )
+    val windowState = WindowState(placement = WindowPlacement.Floating, size = DpSize(600.dp, 800.dp))
 
     singleWindowApplication(
         state = windowState,
         title = "AstraLearner",
-        icon = BitmapPainter(
-            useResource(
-                CoreR.images.ic_esmp.filePath,
-                ::loadImageBitmap
-            )
-        ),
+        icon = BitmapPainter(useResource(CoreR.images.ic_esmp.filePath, ::loadImageBitmap)),
     ) {
         LifecycleController(lifecycle, windowState)
         ApplicationTheme(rootModule.themeSwitcherModule.themeSwitcherComponent) {
             RootDialogContentComposable(rootBottomSheetComponent)
-            RootScreenComposable(
-                rootComponent = rootComponent,
-                modifier = Modifier
-            )
+            RootScreenComposable(rootComponent = rootComponent, modifier = Modifier)
         }
     }
 }

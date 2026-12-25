@@ -19,9 +19,10 @@ internal class RootFeatureModuleTest {
         val module = RootFeatureModule(SplashComponent.Factory { splashComponent })
         val componentContext = DefaultComponentContext(LifecycleRegistry())
 
-        val rootComponent = module.createRootComponent(componentContext)
+        val rootComponent = module.buildRootComponent(componentContext)
 
-        val child = rootComponent.rootScreenComponent.childStack.value.active.instance
+        val childStack = rootComponent.rootScreenComponent.childStack.value
+        val child = childStack.active.instance
         assertIs<RootScreenComponent.Child.Splash>(child)
         assertSame(splashComponent, child.splashComponent)
     }
@@ -30,11 +31,13 @@ internal class RootFeatureModuleTest {
     fun GIVEN_two_roots_WHEN_created_THEN_each_has_its_own_splash_component() {
         val module = RootFeatureModule(SplashComponent.Factory { StubSplashComponent() })
 
-        val firstRoot = module.createRootComponent(DefaultComponentContext(LifecycleRegistry()))
-        val secondRoot = module.createRootComponent(DefaultComponentContext(LifecycleRegistry()))
+        val firstRoot = module.buildRootComponent(DefaultComponentContext(LifecycleRegistry()))
+        val secondRoot = module.buildRootComponent(DefaultComponentContext(LifecycleRegistry()))
 
-        val firstChild = firstRoot.rootScreenComponent.childStack.value.active.instance
-        val secondChild = secondRoot.rootScreenComponent.childStack.value.active.instance
+        val firstChildStack = firstRoot.rootScreenComponent.childStack.value
+        val secondChildStack = secondRoot.rootScreenComponent.childStack.value
+        val firstChild = firstChildStack.active.instance
+        val secondChild = secondChildStack.active.instance
         assertIs<RootScreenComponent.Child.Splash>(firstChild)
         assertIs<RootScreenComponent.Child.Splash>(secondChild)
         assertNotSame(firstChild.splashComponent, secondChild.splashComponent)
